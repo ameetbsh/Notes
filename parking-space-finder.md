@@ -17,6 +17,19 @@ A location-based service for discovering, reserving, and managing public, privat
 - **Cache:** Redis for availability and reservation holds
 - **Payments:** External payment provider
 
+## Suggested Data Model
+
+- `Hosts(Id, UserId, DisplayName, Status, CreatedAt)`
+- `ParkingSpaces(Id, HostId, Address, Latitude, Longitude, VehicleType, Accessibility, Status)`
+- `AvailabilityWindows(Id, ParkingSpaceId, StartsAt, EndsAt, PriceAmount, Currency)`
+- `Reservations(Id, ParkingSpaceId, RenterId, StartsAt, EndsAt, HoldExpiresAt, Status, IdempotencyKey)`
+- `Payments(Id, ReservationId, ProviderReference, Amount, Currency, Status, CreatedAt)`
+- `AccessInstructions(Id, ReservationId, Instructions, AvailableAt, ExpiresAt)`
+- `OccupancyEvents(Id, ParkingSpaceId, ReservationId, EventType, OccurredAt)`
+- `Reviews(Id, ReservationId, AuthorId, Rating, Body, CreatedAt)`
+
+Prevent overlapping active reservations at the database or transaction boundary and reveal access instructions only after confirmation.
+
 ## Implementation Details
 
 - Use expiring reservation holds and transactional availability checks to prevent double booking.

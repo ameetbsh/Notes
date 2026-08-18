@@ -17,6 +17,21 @@ A procurement workspace connecting buyers and suppliers for catalogs, purchase o
 - **Integration:** Background workers and signed webhook or EDI adapters
 - **Cache:** Redis for catalogs and workflow state
 
+## Suggested Data Model
+
+- `Organizations(Id, Name, Type, Status, CreatedAt)`
+- `OrganizationMembers(Id, OrganizationId, UserId, Role, Status)`
+- `SupplierProfiles(Id, OrganizationId, TaxIdentifier, Status, ApprovedAt)`
+- `Catalogs(Id, SupplierId, Version, Status, PublishedAt)`
+- `CatalogItems(Id, CatalogId, Sku, Name, UnitPrice, Currency, LeadTimeDays, IsActive)`
+- `PurchaseRequests(Id, BuyerOrganizationId, Status, CreatedAt)`
+- `PurchaseOrders(Id, BuyerOrganizationId, SupplierId, Number, Revision, Status, TotalAmount)`
+- `PurchaseOrderLines(Id, PurchaseOrderId, CatalogItemId, Quantity, UnitPrice)`
+- `Shipments(Id, PurchaseOrderId, TrackingNumber, Status, ShippedAt, DeliveredAt)`
+- `Invoices(Id, PurchaseOrderId, SupplierInvoiceNumber, TotalAmount, Status)`
+
+Scope every business record by organization and keep purchase-order revisions immutable after confirmation.
+
 ## Implementation Details
 
 - Version catalogs and purchase orders so later supplier changes cannot rewrite procurement history.

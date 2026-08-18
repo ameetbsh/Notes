@@ -17,6 +17,19 @@ A service-management system for repair shops to schedule work, manage inspection
 - **Storage:** Object storage for inspection images
 - **Notifications:** Email and SMS providers
 
+## Suggested Data Model
+
+- `Customers(Id, Name, Email, Phone, CreatedAt)`
+- `Vehicles(Id, CustomerId, Vin, LicensePlate, Make, Model, Year, Odometer)`
+- `Appointments(Id, VehicleId, AdvisorId, StartsAt, EndsAt, Status, Notes)`
+- `Inspections(Id, AppointmentId, TechnicianId, Status, CompletedAt)`
+- `InspectionFindings(Id, InspectionId, Code, Description, Severity, PhotoKey, Recommendation)`
+- `WorkOrders(Id, VehicleId, AppointmentId, Status, ApprovedAt, CompletedAt)`
+- `WorkOrderLines(Id, WorkOrderId, LineType, Description, Quantity, UnitPrice, TaxRate)`
+- `Invoices(Id, WorkOrderId, TotalAmount, Status, PaidAt)`
+
+Treat the VIN as a natural lookup key but use internal IDs for relationships; preserve approved estimates as revisions.
+
 ## Implementation Details
 
 - Keep inspection findings, approved recommendations, work orders, and invoices as distinct states.

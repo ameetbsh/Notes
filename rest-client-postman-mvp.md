@@ -90,6 +90,18 @@ Test malformed URLs, private-network redirects, oversized responses, unsafe head
 - Add authentication before enabling server-side persistence.
 - Apply per-user and per-IP rate limits.
 
+## Suggested Data Model
+
+- `SavedRequests(Id, UserId, Name, Method, Url, Body, CreatedAt, UpdatedAt)`
+- `RequestHeaders(Id, SavedRequestId, Name, Value, IsSecret, SortOrder)`
+- `RequestParameters(Id, SavedRequestId, Name, Value, SortOrder)`
+- `RequestHistory(Id, UserId, SavedRequestId, Method, Url, SentAt, StatusCode, DurationMs)`
+- `ResponseSnapshots(Id, HistoryId, StatusCode, ReasonPhrase, HeadersJson, BodyText, ContentType, CreatedAt)`
+- `Collections(Id, UserId, Name, CreatedAt)`
+- `CollectionRequests(CollectionId, SavedRequestId, SortOrder)`
+
+Keep secrets redacted in history and separate request definitions from immutable response snapshots.
+
 ## Implementation Details
 
 - Normalize requests before proxying and return a stable response envelope.

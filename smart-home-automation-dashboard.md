@@ -16,6 +16,21 @@ A single dashboard for monitoring connected devices, creating automations, and m
 - **Persistence:** SQL Server and Redis
 - **Protocols:** MQTT and provider-specific adapters
 
+## Suggested Data Model
+
+- `Households(Id, Name, OwnerId, CreatedAt)`
+- `HouseholdMembers(HouseholdId, UserId, Role, JoinedAt, RevokedAt)`
+- `Devices(Id, HouseholdId, Provider, ExternalId, RoomId, Status, LastSeenAt)`
+- `DeviceCapabilities(Id, DeviceId, CapabilityType, SchemaJson, Version)`
+- `Rooms(Id, HouseholdId, Name)`
+- `Scenes(Id, HouseholdId, Name, Status)`
+- `SceneActions(Id, SceneId, DeviceId, CommandJson, SortOrder)`
+- `AutomationRules(Id, HouseholdId, TriggerJson, ConditionJson, Status)`
+- `CommandExecutions(Id, DeviceId, RuleId, IdempotencyKey, Status, SentAt, CompletedAt)`
+- `DeviceEvents(Id, DeviceId, EventType, PayloadJson, OccurredAt)`
+
+Use provider and external-device IDs as a unique pair per household; retain command executions separately from device-reported state.
+
 ## Implementation Details
 
 - Use provider adapters so device commands and capability discovery remain consistent across protocols.

@@ -16,6 +16,19 @@ A household shopping app that turns meal plans, pantry stock, and preferences in
 - **Database:** SQL Server
 - **Cache and sync:** Redis and SignalR
 
+## Suggested Data Model
+
+- `Households(Id, Name, OwnerId, CreatedAt)`
+- `HouseholdMembers(HouseholdId, UserId, Role, JoinedAt)`
+- `Stores(Id, Name, Address, AislesJson)`
+- `GroceryLists(Id, HouseholdId, StoreId, Name, Status, CreatedAt)`
+- `GroceryItems(Id, GroceryListId, Name, Quantity, Unit, Aisle, Priority, IsChecked)`
+- `PantryItems(Id, HouseholdId, Name, Quantity, Unit, ExpiresOn, Location)`
+- `MealPlanItems(Id, HouseholdId, RecipeId, PlannedFor, Servings)`
+- `ItemChanges(Id, GroceryItemId, ActorId, ChangeType, PayloadJson, CreatedAt)`
+
+Preserve the source meal or pantry item for generated grocery entries and use revisions to merge concurrent household edits.
+
 ## Implementation Details
 
 - Represent quantities with units and preserve the source meal or pantry item for every list entry.

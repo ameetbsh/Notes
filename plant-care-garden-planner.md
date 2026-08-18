@@ -16,6 +16,19 @@ A gardening companion for cataloging plants, planning beds, scheduling care, and
 - **Database:** SQL Server
 - **Jobs:** Redis-backed reminders and seasonal tasks
 
+## Suggested Data Model
+
+- `Users(Id, Email, DisplayName, TimeZone, CreatedAt)`
+- `Gardens(Id, UserId, Name, Location, HardinessZone, Status)`
+- `GardenBeds(Id, GardenId, Name, BedType, SunExposure, SoilType)`
+- `Plants(Id, GardenId, Variety, CommonName, PlantedOn, LocationId, Status)`
+- `CarePlans(Id, PlantId, TaskType, IntervalDays, NextDueAt, Active)`
+- `CareEvents(Id, PlantId, CarePlanId, TaskType, CompletedAt, Notes)`
+- `Observations(Id, PlantId, PhotoKey, Notes, ObservedAt)`
+- `PestReports(Id, PlantId, Symptoms, Severity, Status, CreatedAt)`
+
+Store reference plant data separately from user observations so recommendation updates cannot rewrite a gardener’s history.
+
 ## Implementation Details
 
 - Store care events with plant, schedule, unit, and local-season context.

@@ -40,6 +40,12 @@ A personal health tracking application for workouts, meals, goals, measurements,
 - `FoodEntries(Id, UserId, FoodName, ServingSize, Calories, Protein, Carbohydrates, Fat, ConsumedAt)`
 - `Measurements(Id, UserId, MeasurementType, Value, RecordedAt)`
 
+## Data Model Notes
+
+- Store measurements and food quantities with explicit units and source timestamps; do not overwrite imported history.
+- Version food calculations and daily summaries so changes to reference data can be explained.
+- Index user records by `(UserId, RecordedAt)` and enforce tenant ownership on every health-data query.
+
 ## Redis Usage
 
 - Cache daily dashboard summaries and common food searches.

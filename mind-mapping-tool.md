@@ -39,6 +39,12 @@ A real-time visual workspace for creating mind maps, connecting ideas, attaching
 - `MapOperations(Id, MapId, Revision, UserId, OperationJson, CreatedAt)`
 - `MapComments(Id, MapId, NodeId, UserId, Body, ResolvedAt)`
 
+## Data Model Notes
+
+- Use stable node and edge IDs so labels, comments, and references survive moves and merges.
+- Enforce one map revision sequence and retain operation IDs for duplicate detection during reconnects.
+- Keep soft-deleted nodes long enough for collaboration recovery and audit, then clean them by retention policy.
+
 ## Redis Usage
 
 - Track active map rooms, users, and connection IDs.

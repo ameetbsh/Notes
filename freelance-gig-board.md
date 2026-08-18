@@ -17,6 +17,20 @@ A marketplace connecting clients with independent professionals for short-term p
 - **Search:** Elasticsearch
 - **Payments:** Provider abstraction with webhook processing
 
+## Suggested Data Model
+
+- `Users(Id, Email, Name, AccountType, Status, CreatedAt)`
+- `FreelancerProfiles(Id, UserId, Bio, HourlyRate, Currency, Availability, VerificationStatus)`
+- `Skills(Id, Name, Slug)`
+- `FreelancerSkills(FreelancerId, SkillId, Proficiency)`
+- `Projects(Id, ClientId, Title, Description, Budget, Status, CreatedAt)`
+- `Proposals(Id, ProjectId, FreelancerId, Price, Message, Status, SubmittedAt)`
+- `Contracts(Id, ProjectId, ClientId, FreelancerId, Status, StartedAt, CompletedAt)`
+- `Milestones(Id, ContractId, Title, Amount, DueAt, Status, ApprovedAt)`
+- `Reviews(Id, ContractId, AuthorId, SubjectId, Rating, Body, CreatedAt)`
+
+Keep proposals private to project participants and make reviews possible only after a contract reaches completion.
+
 ## Implementation Details
 
 - Separate public profiles, private proposals, contracts, and payment records by permission boundary.

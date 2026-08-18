@@ -45,6 +45,12 @@ A web application for uploading images, running classification or object detecti
 - `PredictionFeedback(Id, PredictionId, UserId, CorrectLabel, CreatedAt)`
 - `Models(Id, Name, Version, Status, CreatedAt)`
 
+## Data Model Notes
+
+- Enforce unique image hashes per user or tenant and unique `(JobId, Label)` prediction identifiers where appropriate.
+- Treat recognition jobs and model versions as immutable inputs to a result; corrections belong in a separate feedback table.
+- Store image metadata in SQL Server and originals or derivatives behind private object-storage keys.
+
 ## Redis Usage
 
 - Queue pending job IDs and track progress.

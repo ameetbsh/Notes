@@ -42,6 +42,12 @@ A support workspace for receiving customer requests, assigning agents, managing 
 - `TicketSla(Id, TicketId, FirstResponseDueAt, ResolutionDueAt, FirstRespondedAt, ResolvedAt)`
 - `TicketEvents(Id, TicketId, EventType, ActorId, PayloadJson, CreatedAt)`
 
+## Data Model Notes
+
+- Index tickets by `(QueueId, Status, UpdatedAt)` and messages by `(TicketId, CreatedAt)` for inbox and timeline queries.
+- Make inbound provider message IDs unique so retries cannot create duplicate tickets or replies.
+- Treat ticket events as append-only and derive SLA status from recorded deadlines and business-calendar rules.
+
 ## Redis Usage
 
 - Queue unassigned tickets and notification jobs.

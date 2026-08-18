@@ -49,6 +49,12 @@ A modular online store for catalog management, carts, checkout, orders, inventor
 - `Payments(Id, OrderId, ProviderReference, Status, Amount, CreatedAt)`
 - `InventoryReservations(Id, OrderId, VariantId, Quantity, ExpiresAt)`
 
+## Data Model Notes
+
+- Snapshot prices, tax, and discounts on order items so historical orders do not change when the catalog changes.
+- Use unique idempotency keys for checkout attempts and provider event IDs for payment transitions.
+- Treat inventory reservations as expiring records linked to an order, then release or convert them transactionally.
+
 ## Redis Usage
 
 - `cart:{userIdOrAnonymousKey}` for short-lived cart reads.

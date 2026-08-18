@@ -16,6 +16,19 @@ A creator workspace for recording workflows, episode publishing, distribution, a
 - **Storage:** SQL Server and object storage
 - **Processing:** Background workers and CDN delivery
 
+## Suggested Data Model
+
+- `Users(Id, Email, DisplayName, CreatedAt)`
+- `Shows(Id, OwnerId, Title, Description, ArtworkKey, Status, CreatedAt)`
+- `ShowMembers(ShowId, UserId, Role)`
+- `Seasons(Id, ShowId, Number, Title, Status)`
+- `Episodes(Id, SeasonId, Title, Description, Status, ScheduledAt, PublishedAt, CurrentVersionId)`
+- `EpisodeVersions(Id, EpisodeId, AudioKey, DurationSeconds, FileHash, TranscriptKey, CreatedAt)`
+- `RssFeeds(Id, ShowId, FeedUrl, Slug, Status, LastPublishedAt)`
+- `AudienceEvents(Id, ShowId, EpisodeId, EventType, Provider, OccurredAt)`
+
+Keep published episode versions immutable and generate feeds from the published snapshot rather than mutable draft fields.
+
 ## Implementation Details
 
 - Validate audio duration, codecs, loudness, and metadata before publishing a feed entry.

@@ -16,6 +16,20 @@ A sales workspace for managing accounts, contacts, opportunities, activities, an
 - **Database:** SQL Server
 - **Cache and jobs:** Redis and background workers
 
+## Suggested Data Model
+
+- `Organizations(Id, Name, Status, CreatedAt)`
+- `Users(Id, OrganizationId, Name, Email, Role, Status)`
+- `Accounts(Id, OrganizationId, OwnerId, Name, Industry, Status, CreatedAt)`
+- `Contacts(Id, AccountId, Name, Email, Phone, Role)`
+- `Pipelines(Id, OrganizationId, Name, IsDefault)`
+- `PipelineStages(Id, PipelineId, Name, SortOrder, Probability)`
+- `Opportunities(Id, AccountId, PipelineStageId, OwnerId, Amount, Currency, ExpectedCloseAt, Status)`
+- `Activities(Id, OrganizationId, UserId, AccountId, OpportunityId, Type, DueAt, CompletedAt)`
+- `OpportunityEvents(Id, OpportunityId, ActorId, EventType, PayloadJson, CreatedAt)`
+
+Use organization-scoped unique keys for external imports and retain stage changes as events for forecast explainability.
+
 ## Implementation Details
 
 - Keep stage transitions and forecast changes in an append-only activity timeline.

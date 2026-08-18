@@ -91,6 +91,12 @@ A centralized authentication service for issuing, validating, refreshing, and re
 
 Store only a hash of each refresh token. Never store the raw token in SQL Server.
 
+## Data Model Notes
+
+- Enforce unique subject and email identities, and index refresh-token hashes and session status for rotation checks.
+- Keep refresh-token families linked by `FamilyId`; a reuse event should mark the family compromised atomically.
+- Store timestamps in UTC and use explicit expiration and revocation states rather than deleting security history early.
+
 ## Redis Usage
 
 - Revoked access-token identifiers keyed by `jti`.

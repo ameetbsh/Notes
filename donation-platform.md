@@ -17,6 +17,19 @@ A fundraising platform for nonprofits and campaigns to collect donations, commun
 - **Payments:** Provider abstraction with signed webhooks
 - **Jobs:** Redis-backed receipt and reconciliation workers
 
+## Suggested Data Model
+
+- `Organizations(Id, Name, RegistrationNumber, Status, CreatedAt)`
+- `Campaigns(Id, OrganizationId, Name, GoalAmount, Currency, StartsAt, EndsAt, Status)`
+- `Donors(Id, Email, Name, ConsentStatus, CreatedAt)`
+- `DonationIntents(Id, CampaignId, DonorId, Amount, Currency, Frequency, Status, ProviderReference)`
+- `PaymentEvents(Id, DonationIntentId, ProviderEventId, EventType, PayloadHash, ProcessedAt)`
+- `Receipts(Id, DonationIntentId, ReceiptNumber, IssuedAt, StorageKey)`
+- `FundraisingPages(Id, CampaignId, OwnerId, Slug, Status)`
+- `CampaignAllocations(Id, CampaignId, DonationIntentId, Amount, CreatedAt)`
+
+Use provider event IDs as unique keys and keep donor identity separate from payment-provider details.
+
 ## Implementation Details
 
 - Keep donation intent, payment state, receipt state, and campaign allocation separate.

@@ -16,6 +16,19 @@ A mobile-friendly inventory system for receiving stock, scanning products, count
 - **Database:** SQL Server
 - **Cache:** Redis for product lookup and synchronized work queues
 
+## Suggested Data Model
+
+- `Products(Id, Sku, Name, Barcode, Unit, ReorderPoint, IsActive)`
+- `Locations(Id, WarehouseId, Code, Type, Capacity)`
+- `Warehouses(Id, OrganizationId, Name, Address, Status)`
+- `StockBalances(Id, ProductId, LocationId, Quantity, ReservedQuantity, UpdatedAt)`
+- `StockMovements(Id, ProductId, FromLocationId, ToLocationId, Quantity, MovementType, IdempotencyKey, CreatedAt)`
+- `Receipts(Id, WarehouseId, SupplierReference, Status, ReceivedAt)`
+- `ReceiptLines(Id, ReceiptId, ProductId, LocationId, Quantity, BarcodeValue)`
+- `CycleCounts(Id, LocationId, Status, StartedAt, CompletedAt)`
+
+Use a movement ledger as the source of truth and derive balances transactionally; unique barcode aliases should not silently point to two products.
+
 ## Implementation Details
 
 - Treat receiving, transfer, count, and adjustment operations as atomic stock movements.

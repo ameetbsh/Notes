@@ -46,6 +46,12 @@ A reporting workspace that collects social metrics, normalizes them, and present
 - `PostCampaigns(PostId, CampaignId)`
 - `SyncRuns(Id, ConnectionId, Status, StartedAt, CompletedAt, ErrorMessage)`
 
+## Data Model Notes
+
+- Enforce unique provider account identifiers and unique metric records by account, metric, period, and source revision.
+- Store raw provider payload references separately from normalized metrics so mappings can be rerun.
+- Mark sync cursors, freshness, and partial failures on each account rather than inferring health from cached rows.
+
 ## Redis Usage
 
 - Rate-limit each provider connection and preserve quota state.

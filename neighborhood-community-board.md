@@ -17,6 +17,19 @@ A local communication platform for announcements, recommendations, events, lost-
 - **Live features:** SignalR and Redis
 - **Notifications:** Email and push provider abstraction
 
+## Suggested Data Model
+
+- `Neighborhoods(Id, Name, Boundary, VerificationPolicy, Status)`
+- `Users(Id, Email, DisplayName, Status, CreatedAt)`
+- `Memberships(Id, NeighborhoodId, UserId, VerificationMethod, Status, VerifiedAt)`
+- `Posts(Id, NeighborhoodId, AuthorId, Category, Title, Body, Status, CreatedAt)`
+- `Comments(Id, PostId, AuthorId, Body, Status, CreatedAt)`
+- `Reports(Id, ReporterId, TargetType, TargetId, Reason, Status, ResolvedAt)`
+- `ModerationActions(Id, TargetType, TargetId, ModeratorId, Action, Reason, CreatedAt)`
+- `Events(Id, NeighborhoodId, OrganizerId, Title, StartsAt, EndsAt, Status)`
+
+Apply neighborhood membership at query time and retain moderation actions separately from user-generated content.
+
 ## Implementation Details
 
 - Enforce neighborhood scope at query time rather than filtering unauthorized posts after retrieval.

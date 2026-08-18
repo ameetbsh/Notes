@@ -16,6 +16,20 @@ A private collaboration space for running structured retrospectives, grouping fe
 - **Database:** SQL Server
 - **Live state:** Redis for rooms, votes, and presence
 
+## Suggested Data Model
+
+- `Teams(Id, OrganizationId, Name, Status, CreatedAt)`
+- `TeamMembers(TeamId, UserId, Role, JoinedAt)`
+- `Retrospectives(Id, TeamId, FacilitatorId, TemplateType, Phase, StartsAt, ClosedAt)`
+- `RetroCards(Id, RetrospectiveId, AuthorId, Category, Body, IsAnonymous, Status, CreatedAt)`
+- `Votes(Id, RetroCardId, UserId, CreatedAt)`
+- `CardGroups(Id, RetrospectiveId, Name, SortOrder)`
+- `CardGroupItems(CardGroupId, RetroCardId)`
+- `ActionItems(Id, RetrospectiveId, OwnerId, Description, DueAt, Status)`
+- `RetroEvents(Id, RetrospectiveId, ActorId, EventType, PayloadJson, CreatedAt)`
+
+Keep author identity protected in normal views while retaining restricted audit data for moderation and abuse handling.
+
 ## Implementation Details
 
 - Use room phases to prevent late edits from changing a closed voting round unexpectedly.

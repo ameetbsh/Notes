@@ -16,6 +16,17 @@ A service for uploading audio, producing timestamped transcripts, and exporting 
 - **Storage:** SQL Server and object storage
 - **Processing:** Speech provider abstraction with Redis queues
 
+## Suggested Data Model
+
+- `TranscriptionJobs(Id, UserId, SourceKey, SourceHash, Status, Language, CreatedAt, CompletedAt)`
+- `AudioFiles(Id, TranscriptionJobId, ContentType, DurationSeconds, SizeBytes, StorageKey)`
+- `TranscriptVersions(Id, TranscriptionJobId, Provider, ModelVersion, CreatedAt, IsCurrent)`
+- `TranscriptSegments(Id, TranscriptVersionId, SpeakerLabel, StartsAt, EndsAt, Text, Confidence)`
+- `TranscriptEdits(Id, TranscriptSegmentId, UserId, PreviousText, NewText, CreatedAt)`
+- `Exports(Id, TranscriptVersionId, Format, StorageKey, Status, CreatedAt)`
+
+Retain immutable provider output and store human edits as a separate version or edit history.
+
 ## Implementation Details
 
 - Track upload, transcription, review, export, and deletion as explicit job states.

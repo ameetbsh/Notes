@@ -17,6 +17,21 @@ A security-awareness platform for assigning lessons, running simulations, and me
 - **Jobs:** Redis-backed campaign and notification workers
 - **Storage:** Object storage for course media
 
+## Suggested Data Model
+
+- `Organizations(Id, Name, Status, CreatedAt)`
+- `Users(Id, OrganizationId, Email, Name, Role, Status)`
+- `Courses(Id, OrganizationId, Title, Version, Status, PublishedAt)`
+- `Modules(Id, CourseId, Title, SortOrder, ContentKey)`
+- `Quizzes(Id, ModuleId, PassingScore, Version)`
+- `QuizQuestions(Id, QuizId, Prompt, AnswerHash, SortOrder)`
+- `Assignments(Id, OrganizationId, CourseId, UserId, DueAt, Status)`
+- `Attempts(Id, AssignmentId, QuizId, Score, StartedAt, CompletedAt)`
+- `SimulationCampaigns(Id, OrganizationId, Name, StartsAt, EndsAt, Status)`
+- `SimulationEvents(Id, CampaignId, UserId, EventType, OccurredAt)`
+
+Keep answer keys and simulation telemetry separate from learner-visible content and preserve course versions for reporting.
+
 ## Implementation Details
 
 - Treat course content, assignments, attempts, and completion certificates as immutable audit inputs.

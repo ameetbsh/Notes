@@ -16,6 +16,20 @@ A platform for hosting online conferences, workshops, networking sessions, and s
 - **Storage:** SQL Server and object storage
 - **Live media:** Managed streaming provider
 
+## Suggested Data Model
+
+- `Organizations(Id, Name, Status, CreatedAt)`
+- `Events(Id, OrganizationId, Title, StartsAt, EndsAt, TimeZone, Status)`
+- `Sessions(Id, EventId, Title, StartsAt, EndsAt, AccessLevel, StreamUrl, Status)`
+- `Speakers(Id, Name, Bio, ContactEmail)`
+- `SessionSpeakers(SessionId, SpeakerId)`
+- `Registrations(Id, EventId, UserId, TicketType, Status, RegisteredAt)`
+- `SessionAttendance(Id, SessionId, UserId, ConnectionKey, JoinedAt, LeftAt)`
+- `ChatMessages(Id, SessionId, UserId, Body, ModerationStatus, CreatedAt)`
+- `ModerationActions(Id, TargetType, TargetId, ModeratorId, Action, Reason, CreatedAt)`
+
+Separate event registration from session access and deduplicate attendance by session, user, and connection key.
+
 ## Implementation Details
 
 - Treat registration and session access as separate permissions so private rooms remain isolated.

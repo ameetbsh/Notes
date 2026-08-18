@@ -45,6 +45,12 @@ A real-time messaging application for direct messages, group conversations, pres
 - `Messages(Id, ConversationId, SenderId, Body, CreatedAt, EditedAt, DeletedAt)`
 - `MessageAttachments(Id, MessageId, StorageKey, ContentType, SizeBytes)`
 
+## Data Model Notes
+
+- Enforce unique client message IDs per conversation and index messages by `(ConversationId, SequenceNumber)`.
+- Keep conversation membership and message history in durable storage; treat presence as an expiring projection.
+- Store edits, deletions, and moderation actions as events so message history remains auditable.
+
 ## Redis Usage
 
 - `chat:presence:{userId}` with a short expiry and heartbeat refresh.

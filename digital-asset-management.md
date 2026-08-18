@@ -51,6 +51,12 @@ A searchable repository for storing, organizing, transforming, approving, and di
 - `AssetReviews(Id, AssetId, ReviewerId, Status, Comment, CreatedAt)`
 - `AssetEvents(Id, AssetId, ActorId, EventType, MetadataJson, CreatedAt)`
 
+## Data Model Notes
+
+- Enforce one current version per asset and unique content hashes within the appropriate tenant scope.
+- Keep metadata and tags queryable in SQL Server while storing binary content and derivatives in object storage.
+- Model approval and expiration as state transitions with actor and timestamp fields, not as untracked flags.
+
 ## Security Decisions
 
 - Keep files outside the web root and issue short-lived authorized download URLs.

@@ -16,6 +16,19 @@ A discovery service that combines public business information and reviews into s
 - **Database:** SQL Server with spatial queries
 - **Search:** Elasticsearch and Redis
 
+## Suggested Data Model
+
+- `Businesses(Id, CanonicalName, Address, Latitude, Longitude, Category, Status)`
+- `BusinessSources(Id, BusinessId, ProviderName, ExternalId, SourceHash, LastSyncedAt)`
+- `BusinessHours(Id, BusinessId, DayOfWeek, OpensAt, ClosesAt, IsClosed)`
+- `Users(Id, Email, Status, CreatedAt)`
+- `Reviews(Id, BusinessId, UserId, Rating, Body, Source, Status, CreatedAt)`
+- `ReviewReports(Id, ReviewId, ReporterId, Reason, Status, ResolvedAt)`
+- `OwnerClaims(Id, BusinessId, UserId, VerificationStatus, VerifiedAt)`
+- `BusinessChanges(Id, BusinessId, SourceId, ChangeType, PayloadJson, CreatedAt)`
+
+Preserve source identifiers and attribution separately from canonical business fields so imports can be reconciled without erasing reviews.
+
 ## Implementation Details
 
 - Store source identifiers, timestamps, and confidence when merging provider records.

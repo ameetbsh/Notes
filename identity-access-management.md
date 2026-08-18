@@ -65,6 +65,12 @@ A centralized platform for managing identities, authentication, authorization, s
 
 Store only hashes of passwords, client secrets, and refresh tokens. Keep MFA secrets and signing keys in a secret manager or key vault rather than in application tables.
 
+## Data Model Notes
+
+- Enforce unique email or subject values according to the identity-provider boundary and unique `(OrganizationId, UserId)` membership.
+- Hash client secrets and refresh tokens; never use raw credentials as lookup keys or log values.
+- Keep role assignments and audit events append-oriented so authorization changes can be reconstructed.
+
 ## Redis Usage
 
 - Store short-lived login, MFA, and password-reset state.

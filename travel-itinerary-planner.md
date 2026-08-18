@@ -50,6 +50,12 @@ A trip-planning workspace for researching destinations, assembling day-by-day it
 - `TripDocuments(Id, TripId, StorageKey, DocumentType, ExpiresAt)`
 - `TripEvents(Id, TripId, ActorId, EventType, PayloadJson, CreatedAt)`
 
+## Data Model Notes
+
+- Store local timestamps with an IANA time-zone identifier and preserve the provider’s original reservation data.
+- Keep itinerary items and external reservations separate so provider refreshes cannot overwrite user-authored plans.
+- Use trip-member roles for documents, expenses, and edits; soft-delete imported records when a provider withdraws them.
+
 ## Security and Reliability
 
 - Encrypt stored travel documents and restrict them to trip members.

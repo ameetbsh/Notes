@@ -17,6 +17,20 @@ A publishing tool for developers to create polished portfolios from projects, sk
 - **Storage:** Object storage for images and downloadable files
 - **Publishing:** CDN or static-page deployment integration
 
+## Suggested Data Model
+
+- `Users(Id, Email, DisplayName, Status, CreatedAt)`
+- `Portfolios(Id, UserId, Slug, Title, ThemeId, PublishedVersionId, Status)`
+- `PortfolioVersions(Id, PortfolioId, VersionNumber, ContentJson, CreatedAt, PublishedAt)`
+- `Projects(Id, PortfolioId, Name, Summary, RepositoryUrl, LiveUrl, SortOrder)`
+- `ProjectTechnologies(ProjectId, TechnologyId)`
+- `Technologies(Id, Name, Slug)`
+- `MediaAssets(Id, PortfolioId, StorageKey, ContentType, Hash, AltText, CreatedAt)`
+- `CustomDomains(Id, PortfolioId, Domain, VerificationTokenHash, VerifiedAt, Status)`
+- `ContactSubmissions(Id, PortfolioId, SenderEmail, Body, Status, CreatedAt)`
+
+Publish immutable portfolio versions and keep contact submissions separate from public profile content.
+
 ## Implementation Details
 
 - Keep drafts separate from the published snapshot so edits can be previewed and rolled back safely.

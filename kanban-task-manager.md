@@ -46,6 +46,12 @@ A team task manager for planning work, tracking progress, assigning ownership, a
 - `TaskComments(Id, TaskId, UserId, Body, CreatedAt)`
 - `TaskActivity(Id, TaskId, UserId, EventType, PayloadJson, CreatedAt)`
 
+## Data Model Notes
+
+- Enforce unique board membership and unique position tokens within a column at the appropriate revision.
+- Keep task activity append-only so assignment, movement, and archival history can be audited.
+- Index active tasks by `(BoardId, ColumnId, PositionToken)` and archive completed data separately from the live board.
+
 ## Redis Usage
 
 - Cache board snapshots for fast initial loads.

@@ -17,6 +17,20 @@ A workflow tool for turning regulatory or internal requirements into assigned, a
 - **Storage:** Object storage for evidence files
 - **Jobs:** Redis-backed reminders
 
+## Suggested Data Model
+
+- `Organizations(Id, Name, Status, CreatedAt)`
+- `Frameworks(Id, Name, Version, Status, PublishedAt)`
+- `Controls(Id, FrameworkId, Code, Requirement, Guidance, Version)`
+- `Assessments(Id, OrganizationId, FrameworkId, PeriodStart, PeriodEnd, Status)`
+- `ControlAssessments(Id, AssessmentId, ControlId, OwnerId, Status, DueAt, RiskLevel)`
+- `Evidence(Id, ControlAssessmentId, StorageKey, Hash, ExpiresAt, UploadedBy, CreatedAt)`
+- `Reviews(Id, ControlAssessmentId, ReviewerId, Decision, Comment, DecidedAt)`
+- `Exceptions(Id, ControlAssessmentId, Reason, Mitigation, ApprovedBy, ExpiresAt)`
+- `AuditEvents(Id, OrganizationId, ActorId, EventType, TargetId, MetadataJson, CreatedAt)`
+
+Version frameworks and controls so historical assessments remain tied to the requirements in force at the time.
+
 ## Implementation Details
 
 - Version frameworks and controls so completed assessments remain tied to their original requirements.

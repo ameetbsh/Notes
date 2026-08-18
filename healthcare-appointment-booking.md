@@ -16,6 +16,20 @@ A scheduling platform for patients, providers, clinics, availability, reminders,
 - **Persistence:** SQL Server and Redis
 - **Notifications:** Email and SMS provider abstractions
 
+## Suggested Data Model
+
+- `Patients(Id, UserId, DateOfBirth, ContactPreferences, Status, CreatedAt)`
+- `Providers(Id, UserId, Specialty, LicenseNumber, Status)`
+- `Clinics(Id, OrganizationId, Name, Address, TimeZone, Status)`
+- `ProviderServices(Id, ProviderId, ClinicId, ServiceType, DurationMinutes, Price)`
+- `AvailabilitySlots(Id, ProviderServiceId, StartsAt, EndsAt, Status)`
+- `Appointments(Id, AvailabilitySlotId, PatientId, Status, CancellationReason, BookedAt)`
+- `WaitlistEntries(Id, PatientId, ProviderServiceId, PreferredFrom, PreferredTo, Status)`
+- `ReminderDeliveries(Id, AppointmentId, Channel, ScheduledAt, SentAt, Status)`
+- `AuditEvents(Id, OrganizationId, ActorId, EventType, TargetId, CreatedAt)`
+
+Store clinic time zones with availability and reserve a slot transactionally before creating an appointment.
+
 ## Implementation Details
 
 - Reserve slots transactionally and use a short hold state during payment or intake completion.

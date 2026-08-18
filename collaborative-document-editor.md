@@ -43,6 +43,12 @@ A browser-based editor where multiple users can edit shared documents and see ch
 - `DocumentOperations(Id, DocumentId, Revision, UserId, OperationJson, CreatedAt)`
 - `Comments(Id, DocumentId, UserId, StartOffset, EndOffset, Body, ResolvedAt)`
 
+## Data Model Notes
+
+- Enforce one current revision per document and unique `(DocumentId, Revision)` operation numbers.
+- Keep snapshots and operations append-oriented; compact only after all connected clients acknowledge a revision.
+- Index document membership by `(UserId, DocumentId)` for authorization and workspace listing.
+
 ## Redis Usage
 
 - `doc:room:{documentId}` for active participants and connection IDs.

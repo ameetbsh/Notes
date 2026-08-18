@@ -47,6 +47,12 @@ A monitoring platform for registering devices, ingesting telemetry, detecting th
 - `Alerts(Id, DeviceId, RuleId, Status, ObservedValue, OpenedAt, AcknowledgedAt, ClosedAt)`
 - `DeviceCommands(Id, DeviceId, CommandJson, Status, CreatedAt, CompletedAt)`
 
+## Data Model Notes
+
+- Enforce unique device keys within an organization and index readings by `(DeviceId, RecordedAt)`.
+- Partition or archive high-volume readings by time while keeping aggregates rebuildable from retained events.
+- Store alert transitions and command idempotency keys separately from the latest device projection.
+
 ## Redis Usage
 
 - `iot:latest:{deviceId}:{metric}` for current readings with expiry.

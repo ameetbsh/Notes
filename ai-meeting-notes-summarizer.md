@@ -16,6 +16,17 @@ A meeting workspace that turns recordings or transcripts into summaries, decisio
 - **Storage:** SQL Server and encrypted object storage
 - **AI:** Speech-to-text and LLM providers behind abstractions
 
+## Suggested Data Model
+
+- `Meetings(Id, OrganizationId, Title, StartedAt, EndedAt, TimeZone, Status)`
+- `Participants(Id, MeetingId, UserId, DisplayName, Role)`
+- `TranscriptVersions(Id, MeetingId, StorageKey, Language, Provider, ModelVersion, CreatedAt)`
+- `TranscriptSegments(Id, TranscriptVersionId, SpeakerId, StartsAt, EndsAt, Text, Confidence)`
+- `GeneratedNotes(Id, MeetingId, TranscriptVersionId, Summary, Status, PromptVersion, CreatedAt)`
+- `ActionItems(Id, MeetingId, GeneratedNoteId, OwnerId, Description, DueAt, Status)`
+
+Use a transcript version as the source for notes and action items so regenerated output never overwrites reviewed history.
+
 ## Implementation Details
 
 - Store transcript segments with timestamps so every generated claim can link back to source text.

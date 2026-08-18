@@ -43,6 +43,12 @@ A platform for creating events, selling reserved or general-admission tickets, p
 - `Tickets(Id, OrderItemId, PublicCode, Status, CheckedInAt)`
 - `Payments(Id, OrderId, ProviderReference, Status, Amount)`
 
+## Data Model Notes
+
+- Enforce unique `(EventId, SeatId)` inventory rows and allow only one active hold or sold state at a time.
+- Store ticket public codes as unique hashes or signed identifiers rather than predictable database IDs.
+- Keep payment, ticket, check-in, and refund events auditable so a revoked ticket remains explainable.
+
 ## Redis Usage
 
 - `event:hold:{eventId}:{seatId}` with an expiry for temporary reservations.

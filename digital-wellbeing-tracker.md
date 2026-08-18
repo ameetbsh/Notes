@@ -16,6 +16,19 @@ A privacy-conscious app for helping people understand and shape their screen tim
 - **Storage:** SQL Server with an optional browser-local cache
 - **Jobs:** Background workers for summaries and reminders
 
+## Suggested Data Model
+
+- `Users(Id, Email, TimeZone, ConsentVersion, CreatedAt)`
+- `ActivitySources(Id, UserId, SourceType, Status, ConnectedAt, RevokedAt)`
+- `ActivityEvents(Id, SourceId, AppIdentifier, StartedAt, EndedAt, NotificationCount)`
+- `Goals(Id, UserId, Metric, TargetValue, Period, StartsOn, EndsOn, Status)`
+- `FocusSessions(Id, UserId, StartedAt, EndedAt, Mode, Completed)`
+- `DailySummaries(Id, UserId, SummaryDate, ScreenMinutes, FocusMinutes, NotificationCount, RulesVersion)`
+- `JournalEntries(Id, UserId, EntryDate, Body, Mood, CreatedAt)`
+- `DataRequests(Id, UserId, RequestType, Status, CompletedAt)`
+
+Keep raw activity retention separate from derived summaries and store consent and calculation versions with user data.
+
 ## Implementation Details
 
 - Aggregate raw activity into daily summaries without exposing unnecessary app-level detail.

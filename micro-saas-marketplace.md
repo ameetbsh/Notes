@@ -17,6 +17,20 @@ A marketplace where independent creators publish, price, distribute, and support
 - **Billing:** Payment provider behind a webhook abstraction
 - **Jobs:** Redis-backed background workers
 
+## Suggested Data Model
+
+- `Creators(Id, UserId, DisplayName, PayoutStatus, CreatedAt)`
+- `Products(Id, CreatorId, Name, Slug, Description, Status)`
+- `Plans(Id, ProductId, Name, PriceAmount, Currency, BillingInterval, TrialDays, Status)`
+- `Customers(Id, UserId, Email, CreatedAt)`
+- `Subscriptions(Id, CustomerId, PlanId, ProviderReference, Status, CurrentPeriodEnd)`
+- `Entitlements(Id, CustomerId, ProductId, SubscriptionId, Status, GrantedAt, RevokedAt)`
+- `TenantInstances(Id, ProductId, CustomerId, ProvisioningStatus, ExternalKey, CreatedAt)`
+- `BillingEvents(Id, ProviderEventId, SubscriptionId, EventType, PayloadHash, ProcessedAt)`
+- `Reviews(Id, ProductId, CustomerId, Rating, Body, Status, CreatedAt)`
+
+Separate billing state from product entitlements and make provider event IDs unique for replay-safe reconciliation.
+
 ## Implementation Details
 
 - Separate catalog, subscription, entitlement, and tenant-provisioning states.

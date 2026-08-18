@@ -40,6 +40,12 @@ A course platform for publishing lessons, tracking learner progress, delivering 
 - `QuizQuestions(Id, QuizId, Prompt, OptionsJson, CorrectAnswerJson, Points)`
 - `QuizAttempts(Id, QuizId, UserId, Score, StartedAt, SubmittedAt)`
 
+## Data Model Notes
+
+- Version courses and assessments so learner progress remains tied to the content that was completed.
+- Enforce one active enrollment and one accepted attempt policy per learner and assessment.
+- Keep progress projections rebuildable from lesson completions and validated assessment submissions.
+
 ## Redis Usage
 
 - Cache course catalogs and learner dashboard summaries.

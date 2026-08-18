@@ -53,6 +53,12 @@ A community cooking platform for discovering recipes, organizing meal plans, gen
 - Version recipes so meal plans remain stable when an author edits a later revision.
 - Generate shopping lists asynchronously for large plans and retain the source meal references.
 
+## Data Model Notes
+
+- Version recipe ingredients and steps so an existing meal plan can pin the revision it used.
+- Normalize ingredient quantities and units where possible, while retaining the author’s original display text.
+- Enforce unique `(MealPlanId, PlannedDate, MealType)` entries when the product permits one planned meal per slot.
+
 ## MVP Plan
 
 Start with authored recipes, favorites, a weekly calendar, and generated shopping lists. Keep nutrition, pantry inference, social ranking, and grocery integrations outside the first release.

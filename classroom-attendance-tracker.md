@@ -16,6 +16,19 @@ A school and training tool for recording attendance, lateness, absences, and fol
 - **Database:** SQL Server
 - **Cache:** Redis for short-lived check-in sessions
 
+## Suggested Data Model
+
+- `Organizations(Id, Name, Status)`
+- `Users(Id, OrganizationId, Name, Email, Role, Status)`
+- `Courses(Id, OrganizationId, Code, Name, Term, Status)`
+- `Sections(Id, CourseId, InstructorId, Room, TimeZone, Status)`
+- `Enrollments(Id, SectionId, StudentId, Status, EnrolledAt)`
+- `ClassMeetings(Id, SectionId, StartsAt, EndsAt, AttendanceWindowEndsAt, Status)`
+- `AttendanceRecords(Id, ClassMeetingId, StudentId, State, MarkedBy, MarkedAt, Reason)`
+- `CheckInTokens(Id, ClassMeetingId, TokenHash, ExpiresAt, RevokedAt)`
+
+Use a unique constraint on each meeting and student pair; keep edits as audit events rather than replacing the original attendance decision.
+
 ## Implementation Details
 
 - Define attendance windows and late thresholds per class meeting and time zone.

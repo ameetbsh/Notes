@@ -17,6 +17,18 @@ A cycling app combining shared-bike availability, safe route planning, trip trac
 - **Live state:** Redis and SignalR
 - **Maps:** Routing provider abstraction
 
+## Suggested Data Model
+
+- `Stations(Id, ExternalId, Name, Latitude, Longitude, Capacity, Status, FeedUpdatedAt)`
+- `Bikes(Id, ExternalId, BikeType, Status, CurrentStationId, LastSeenAt)`
+- `Users(Id, Email, Status, CreatedAt)`
+- `Routes(Id, UserId, StartPoint, EndPoint, PreferencesJson, DistanceMeters, CreatedAt)`
+- `Reservations(Id, UserId, BikeId, StationId, ExpiresAt, Status, IdempotencyKey)`
+- `RentalSessions(Id, UserId, BikeId, StartedAt, EndedAt, StartStationId, EndStationId, CostAmount)`
+- `StationReports(Id, StationId, UserId, ReportType, Description, Status, CreatedAt)`
+
+Keep provider station identifiers unique and treat feed timestamps as part of availability so stale data cannot appear live.
+
 ## Implementation Details
 
 - Mark station feeds with freshness timestamps and avoid presenting stale availability as live.

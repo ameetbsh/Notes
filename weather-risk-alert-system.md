@@ -16,6 +16,19 @@ A location-aware service that monitors weather hazards and sends targeted alerts
 - **Database:** SQL Server with spatial support
 - **Fast state:** Redis for provider caches and alert deduplication
 
+## Suggested Data Model
+
+- `Users(Id, Email, TimeZone, Status, CreatedAt)`
+- `MonitoredLocations(Id, UserId, Name, Latitude, Longitude, Geometry, Status)`
+- `AlertPolicies(Id, UserId, LocationId, HazardType, SeverityThreshold, Channels, Status)`
+- `WeatherSources(Id, ProviderName, Status, LastSuccessfulSyncAt)`
+- `Warnings(Id, SourceId, ExternalId, HazardType, Severity, ValidFrom, ValidTo, Geometry, Version)`
+- `WarningRevisions(Id, WarningId, PayloadHash, ChangeType, ReceivedAt)`
+- `AlertDeliveries(Id, WarningId, PolicyId, Channel, Status, SentAt, AcknowledgedAt)`
+- `ProviderEvents(Id, SourceId, ExternalEventId, PayloadHash, ProcessedAt)`
+
+Use source event IDs and warning revisions to make updates, cancellations, and notification retries idempotent.
+
 ## Implementation Details
 
 - Normalize provider warnings into stable hazard, area, severity, and validity fields.

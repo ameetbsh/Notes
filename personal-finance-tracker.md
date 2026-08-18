@@ -45,6 +45,12 @@ A private budgeting application for importing transactions, categorizing spendin
 - `Goals(Id, UserId, Name, TargetAmount, CurrentAmount, TargetDate)`
 - `ImportBatches(Id, UserId, FileName, Status, ImportedCount, DuplicateCount, CreatedAt)`
 
+## Data Model Notes
+
+- Store amounts as integer minor units with an ISO currency code and use a unique source key per imported transaction.
+- Model transfers as linked ledger entries so account balances reconcile without hiding movement between accounts.
+- Keep import rows and transaction edits auditable; dashboard summaries should be rebuildable from the ledger.
+
 ## Redis Usage
 
 - Cache dashboard summaries by user and month.

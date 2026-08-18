@@ -17,6 +17,20 @@ A property-management workspace for listing units, handling applications, collec
 - **Storage:** Object storage for leases and images
 - **Payments:** External provider with webhook handling
 
+## Suggested Data Model
+
+- `Properties(Id, OwnerOrganizationId, Name, Address, Status)`
+- `Units(Id, PropertyId, UnitNumber, Bedrooms, RentAmount, Status)`
+- `Listings(Id, UnitId, Title, Description, PublishedAt, UnpublishedAt, Status)`
+- `Applicants(Id, Name, Email, Status, CreatedAt)`
+- `Applications(Id, UnitId, ApplicantId, Status, SubmittedAt, DecidedAt)`
+- `Leases(Id, UnitId, PrimaryTenantId, StartsOn, EndsOn, RentAmount, Status)`
+- `MaintenanceRequests(Id, UnitId, TenantId, Priority, Description, Status, CreatedAt)`
+- `Payments(Id, LeaseId, ProviderReference, Amount, DueOn, Status, PaidAt)`
+- `Documents(Id, PropertyId, UnitId, LeaseId, StorageKey, DocumentType, ExpiresAt)`
+
+Model unit availability from leases and application holds, and apply separate permissions to tenant, manager, vendor, and owner records.
+
 ## Implementation Details
 
 - Separate listing availability from approved lease occupancy and temporary application holds.

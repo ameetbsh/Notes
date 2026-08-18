@@ -48,6 +48,12 @@ A fleet operations platform for monitoring vehicles, dispatching work, tracking 
 - `Inspections(Id, VehicleId, DriverId, InspectionType, CompletedAt, Result)`
 - `MaintenanceWorkOrders(Id, VehicleId, Type, Status, DueAt, CompletedAt, Cost)`
 
+## Data Model Notes
+
+- Enforce unique device or vehicle identifiers and index location events by `(VehicleId, RecordedAt)`.
+- Keep raw telemetry immutable while treating current position and maintenance status as rebuildable projections.
+- Store geofence geometry with a spatial index and retain alert event IDs for deduplication.
+
 ## Implementation Details
 
 - Validate device timestamps, coordinates, and sequence numbers before persisting telemetry.

@@ -17,6 +17,21 @@ A guided drafting platform that creates customizable legal-document templates wi
 - **Storage:** Object storage for generated files
 - **Rendering:** Template engine and document conversion worker
 
+## Suggested Data Model
+
+- `Organizations(Id, Name, Status, CreatedAt)`
+- `Templates(Id, OrganizationId, Name, DocumentType, Status, CurrentVersionId)`
+- `TemplateVersions(Id, TemplateId, VersionNumber, SchemaJson, BodyTemplate, CreatedBy, CreatedAt)`
+- `Clauses(Id, OrganizationId, Name, BodyTemplate, Status)`
+- `TemplateClauses(TemplateVersionId, ClauseId, ConditionJson, SortOrder)`
+- `Documents(Id, OrganizationId, TemplateVersionId, OwnerId, Status, CurrentVersionId)`
+- `DocumentVersions(Id, DocumentId, AnswersJson, RenderedStorageKey, ContentHash, CreatedAt)`
+- `Reviews(Id, DocumentId, ReviewerId, Status, Comment, CreatedAt)`
+- `SignatureRequests(Id, DocumentId, ProviderReference, Status, SentAt, CompletedAt)`
+- `AuditEvents(Id, OrganizationId, ActorId, EventType, TargetId, CreatedAt)`
+
+Pin each generated document to a template version and content hash so later template edits cannot change historical output.
+
 ## Implementation Details
 
 - Version templates, clauses, answers, and generated documents independently for reproducibility.

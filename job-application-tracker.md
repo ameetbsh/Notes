@@ -17,6 +17,21 @@ A private workspace for organizing job searches, tailoring applications, schedul
 - **Storage:** Object storage for private documents
 - **Optional AI:** Local or provider-backed drafting assistant
 
+## Suggested Data Model
+
+- `Users(Id, Email, Name, TimeZone, CreatedAt)`
+- `Companies(Id, Name, Domain, Industry)`
+- `JobApplications(Id, UserId, CompanyId, RoleTitle, SourceUrl, Stage, AppliedAt, ClosedAt)`
+- `ApplicationEvents(Id, JobApplicationId, EventType, Notes, OccurredAt)`
+- `Contacts(Id, CompanyId, Name, Email, Role)`
+- `ApplicationContacts(ApplicationId, ContactId, Relationship)`
+- `DocumentVersions(Id, UserId, ApplicationId, DocumentType, StorageKey, VersionNumber, CreatedAt)`
+- `Interviews(Id, JobApplicationId, StartsAt, EndsAt, TimeZone, InterviewType, Status)`
+- `Offers(Id, JobApplicationId, BaseSalary, Currency, EquityDetails, ExpiresAt, Status)`
+- `Reminders(Id, UserId, JobApplicationId, DueAt, Status, CompletedAt)`
+
+Keep documents private and preserve application-stage events rather than overwriting the timeline state.
+
 ## Implementation Details
 
 - Keep applications, document versions, interviews, and offers as separate records linked by role.

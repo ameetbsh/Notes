@@ -16,6 +16,17 @@ A career tool that extracts resume content, compares it with job descriptions, a
 - **Storage:** SQL Server and object storage
 - **AI:** LLM provider behind a prompt and privacy abstraction
 
+## Suggested Data Model
+
+- `Resumes(Id, UserId, Status, CurrentVersionId, CreatedAt, DeletedAt)`
+- `ResumeVersions(Id, ResumeId, VersionNumber, StorageKey, FileHash, CreatedAt)`
+- `ResumeSections(Id, ResumeVersionId, SectionType, Content, PageNumber, SortOrder)`
+- `JobDescriptions(Id, UserId, Title, Company, SourceText, CreatedAt)`
+- `Analyses(Id, ResumeVersionId, JobDescriptionId, ModelVersion, Status, CreatedAt)`
+- `AnalysisFindings(Id, AnalysisId, Category, Evidence, Suggestion, Confidence, Status)`
+
+Keep original files in private object storage and use hashes and version numbers to make uploads and analyses idempotent.
+
 ## Implementation Details
 
 - Persist extraction, comparison, and suggestion stages separately so each can be retried or reviewed.
