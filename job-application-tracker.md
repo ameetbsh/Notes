@@ -17,6 +17,21 @@ A private workspace for organizing job searches, tailoring applications, schedul
 - **Storage:** Object storage for private documents
 - **Optional AI:** Local or provider-backed drafting assistant
 
+## Suggested API
+
+- `GET /api/applications?stage={stage}`
+- `POST /api/applications`
+- `PATCH /api/applications/{id}/stage`
+- `POST /api/applications/{id}/contacts`
+- `POST /api/applications/{id}/documents`
+- `GET /api/applications/{id}/timeline`
+- `POST /api/applications/{id}/interviews`
+- `POST /api/applications/{id}/offers`
+- `POST /api/reminders`
+- `DELETE /api/documents/{id}`
+
+Keep document contents out of list responses and authorize every download, export, and reminder operation by user.
+
 ## Suggested Data Model
 
 - `Users(Id, Email, Name, TimeZone, CreatedAt)`

@@ -17,6 +17,21 @@ A property-management workspace for listing units, handling applications, collec
 - **Storage:** Object storage for leases and images
 - **Payments:** External provider with webhook handling
 
+## Suggested API
+
+- `GET /api/listings?location={location}&status={status}`
+- `POST /api/properties/{id}/listings`
+- `POST /api/listings/{id}/inquiries`
+- `POST /api/units/{id}/applications`
+- `POST /api/applications/{id}/decision`
+- `POST /api/leases`
+- `POST /api/maintenance-requests`
+- `PATCH /api/maintenance-requests/{id}`
+- `POST /api/webhooks/payment-provider`
+- `GET /api/leases/{id}/documents`
+
+Apply distinct permissions for applicants, tenants, managers, owners, and vendors; do not expose screening or lease documents through public listing routes.
+
 ## Suggested Data Model
 
 - `Properties(Id, OwnerOrganizationId, Name, Address, Status)`

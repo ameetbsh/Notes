@@ -16,6 +16,19 @@ A gardening companion for cataloging plants, planning beds, scheduling care, and
 - **Database:** SQL Server
 - **Jobs:** Redis-backed reminders and seasonal tasks
 
+## Suggested API
+
+- `POST /api/gardens`
+- `POST /api/gardens/{id}/beds`
+- `POST /api/gardens/{id}/plants`
+- `GET /api/plants/{id}/care-tasks?from={date}&to={date}`
+- `POST /api/plants/{id}/care-events`
+- `POST /api/plants/{id}/observations`
+- `POST /api/plants/{id}/pest-reports`
+- `GET /api/gardens/{id}/calendar`
+
+Return task due dates in the garden owner’s time zone and distinguish reference recommendations from personal observations.
+
 ## Suggested Data Model
 
 - `Users(Id, Email, DisplayName, TimeZone, CreatedAt)`

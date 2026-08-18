@@ -16,6 +16,20 @@ A location-aware service that monitors weather hazards and sends targeted alerts
 - **Database:** SQL Server with spatial support
 - **Fast state:** Redis for provider caches and alert deduplication
 
+## Suggested API
+
+- `POST /api/monitored-locations`
+- `POST /api/alert-policies`
+- `GET /api/weather/current?locationId={locationId}`
+- `GET /api/warnings?locationId={locationId}&activeAt={timestamp}`
+- `GET /api/warnings/{id}`
+- `POST /api/alerts/{id}/acknowledge`
+- `POST /api/webhooks/weather-provider`
+- `GET /api/alert-deliveries/{id}`
+- `GET /api/health/provider-status`
+
+Return warning validity, source freshness, and delivery status so clients can distinguish no warning from unavailable data.
+
 ## Suggested Data Model
 
 - `Users(Id, Email, TimeZone, Status, CreatedAt)`

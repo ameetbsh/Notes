@@ -32,6 +32,12 @@ A support workspace for receiving customer requests, assigning agents, managing 
 - `GET /api/reports/sla`
 - `POST /api/email/inbound`
 
+## API Design Notes
+
+- Add `GET /api/queues` and `POST /api/tickets/{id}/attachments` for inbox configuration and message uploads.
+- Use cursor pagination for ticket lists and message history, with `ProblemDetails` errors for invalid filters or unauthorized queues.
+- Make `reopen`, survey submission, and assignment actions explicit state transitions rather than generic ticket updates.
+
 ## SQL Server Model
 
 - `Tickets(Id, CustomerId, QueueId, Subject, Priority, Status, AssignedAgentId, CreatedAt, ClosedAt)`

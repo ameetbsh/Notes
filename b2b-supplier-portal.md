@@ -17,6 +17,20 @@ A procurement workspace connecting buyers and suppliers for catalogs, purchase o
 - **Integration:** Background workers and signed webhook or EDI adapters
 - **Cache:** Redis for catalogs and workflow state
 
+## Suggested API
+
+- `POST /api/suppliers`
+- `POST /api/suppliers/{id}/catalogs`
+- `GET /api/catalogs?query={query}&supplier={supplierId}`
+- `POST /api/purchase-requests`
+- `POST /api/purchase-orders`
+- `POST /api/purchase-orders/{id}/confirm`
+- `POST /api/purchase-orders/{id}/shipments`
+- `POST /api/purchase-orders/{id}/invoices`
+- `POST /api/integrations/{provider}/events`
+
+Scope every route by the caller’s organization and use idempotency keys for order, shipment, invoice, and integration writes.
+
 ## Suggested Data Model
 
 - `Organizations(Id, Name, Type, Status, CreatedAt)`

@@ -16,6 +16,20 @@ A household shopping app that turns meal plans, pantry stock, and preferences in
 - **Database:** SQL Server
 - **Cache and sync:** Redis and SignalR
 
+## Suggested API
+
+- `POST /api/households`
+- `POST /api/households/{id}/members/invitations`
+- `POST /api/grocery-lists`
+- `POST /api/grocery-lists/{id}/items`
+- `PATCH /api/grocery-items/{id}`
+- `POST /api/pantry-items`
+- `POST /api/grocery-lists/{id}/generate-from-meal-plan`
+- `POST /api/grocery-lists/{id}/merge`
+- `GET /api/grocery-lists/{id}/changes?after={revision}`
+
+Use revisions or change tokens on shared-list writes so offline clients can reconcile instead of overwriting each other.
+
 ## Suggested Data Model
 
 - `Households(Id, Name, OwnerId, CreatedAt)`

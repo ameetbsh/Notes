@@ -17,6 +17,20 @@ A local communication platform for announcements, recommendations, events, lost-
 - **Live features:** SignalR and Redis
 - **Notifications:** Email and push provider abstraction
 
+## Suggested API
+
+- `GET /api/neighborhoods`
+- `POST /api/neighborhoods/{id}/membership-requests`
+- `GET /api/neighborhoods/{id}/feed?category={category}`
+- `POST /api/neighborhoods/{id}/posts`
+- `POST /api/posts/{id}/comments`
+- `POST /api/posts/{id}/reports`
+- `POST /api/neighborhoods/{id}/events`
+- `GET /api/moderation/reports`
+- `PATCH /api/moderation/reports/{id}`
+
+Enforce verified membership before feed access and return moderation status without revealing reporter identity to post authors.
+
 ## Suggested Data Model
 
 - `Neighborhoods(Id, Name, Boundary, VerificationPolicy, Status)`

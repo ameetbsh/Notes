@@ -17,6 +17,20 @@ A service-management system for repair shops to schedule work, manage inspection
 - **Storage:** Object storage for inspection images
 - **Notifications:** Email and SMS providers
 
+## Suggested API
+
+- `POST /api/customers`
+- `POST /api/vehicles`
+- `POST /api/appointments`
+- `POST /api/appointments/{id}/check-in`
+- `POST /api/vehicles/{id}/inspections`
+- `POST /api/work-orders`
+- `POST /api/work-orders/{id}/approve`
+- `POST /api/work-orders/{id}/complete`
+- `GET /api/vehicles/{id}/service-history`
+
+Require customer approval for estimate-changing actions and expose work-order totals from server-calculated line items.
+
 ## Suggested Data Model
 
 - `Customers(Id, Name, Email, Phone, CreatedAt)`

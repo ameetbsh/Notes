@@ -37,6 +37,12 @@ A community cooking platform for discovering recipes, organizing meal plans, gen
 - `POST /api/recipes/{id}/comments`
 - `GET /health`
 
+## API Design Notes
+
+- Add `GET /api/recipes?query={query}&diet={diet}`, `POST /api/meal-plans/{id}/meals`, and `POST /api/meal-plans/{id}/shopping-list`.
+- Return recipe revision and serving assumptions when scaling ingredients or generating a list.
+- Use cursor pagination for discovery and enforce private-collection permissions on search, sharing, and export routes.
+
 ## SQL Server Model
 
 - `Recipes(Id, AuthorId, Title, Description, Servings, PrepMinutes, CookMinutes, Visibility, CreatedAt)`

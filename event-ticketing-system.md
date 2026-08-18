@@ -32,6 +32,12 @@ A platform for creating events, selling reserved or general-admission tickets, p
 - `POST /api/check-in`
 - `GET /api/organizer/events/{id}/sales`
 
+## API Design Notes
+
+- Add `GET /api/events/{id}/availability`, `POST /api/orders`, `POST /api/orders/{id}/cancel`, and `POST /api/tickets/{code}/verify`.
+- Return reservation-hold expiry and require an idempotency key for order creation and payment confirmation.
+- Separate organizer reporting scopes from attendee ticket and check-in scopes.
+
 ## SQL Server Model
 
 - `Events(Id, OrganizerId, VenueId, Name, StartsAt, EndsAt, Status)`

@@ -16,6 +16,20 @@ A creator workspace for recording workflows, episode publishing, distribution, a
 - **Storage:** SQL Server and object storage
 - **Processing:** Background workers and CDN delivery
 
+## Suggested API
+
+- `POST /api/shows`
+- `POST /api/shows/{id}/episodes`
+- `POST /api/episodes/{id}/audio`
+- `POST /api/episodes/{id}/validate`
+- `POST /api/episodes/{id}/schedule`
+- `POST /api/episodes/{id}/publish`
+- `GET /api/shows/{id}/rss.xml`
+- `GET /api/episodes/{id}/processing-status`
+- `GET /api/shows/{id}/analytics`
+
+Keep unpublished episodes private and make feed generation reflect only the published episode snapshot.
+
 ## Suggested Data Model
 
 - `Users(Id, Email, DisplayName, CreatedAt)`

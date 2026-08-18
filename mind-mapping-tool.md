@@ -30,6 +30,12 @@ A real-time visual workspace for creating mind maps, connecting ideas, attaching
 - `hub /hubs/maps`
 - Events: `node.created`, `node.updated`, `node.moved`, `edge.updated`, `presence.changed`
 
+## API Design Notes
+
+- Add `GET /api/maps/{id}`, `POST /api/maps/{id}/nodes`, `POST /api/maps/{id}/edges`, and `POST /api/maps/{id}/operations`.
+- Return map revision and operation IDs so clients can acknowledge, retry, or resync safely.
+- Keep exports asynchronous for large maps and require map permission for embeds and downloads.
+
 ## SQL Server Model
 
 - `Maps(Id, OwnerId, Title, Revision, CreatedAt, UpdatedAt)`

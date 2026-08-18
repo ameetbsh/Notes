@@ -16,6 +16,20 @@ A sales workspace for managing accounts, contacts, opportunities, activities, an
 - **Database:** SQL Server
 - **Cache and jobs:** Redis and background workers
 
+## Suggested API
+
+- `GET /api/accounts?query={query}&ownerId={ownerId}`
+- `POST /api/accounts`
+- `POST /api/accounts/{id}/contacts`
+- `POST /api/opportunities`
+- `PATCH /api/opportunities/{id}/stage`
+- `POST /api/opportunities/{id}/activities`
+- `GET /api/pipelines/{id}/forecast`
+- `POST /api/imports/contacts`
+- `GET /api/opportunity-events?opportunityId={opportunityId}`
+
+Apply the same ownership rules to search, exports, dashboards, and detail endpoints; use idempotency keys for imports.
+
 ## Suggested Data Model
 
 - `Organizations(Id, Name, Status, CreatedAt)`

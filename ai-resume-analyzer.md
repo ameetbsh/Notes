@@ -16,6 +16,19 @@ A career tool that extracts resume content, compares it with job descriptions, a
 - **Storage:** SQL Server and object storage
 - **AI:** LLM provider behind a prompt and privacy abstraction
 
+## Suggested API
+
+- `POST /api/resumes`
+- `POST /api/resumes/{id}/versions`
+- `POST /api/resumes/{id}/analyze`
+- `GET /api/analyses/{id}`
+- `GET /api/analyses/{id}/findings`
+- `PATCH /api/analysis-findings/{id}`
+- `POST /api/resumes/{id}/export`
+- `DELETE /api/resumes/{id}`
+
+Use asynchronous analysis resources with explicit status and model metadata; never return generated findings as an unreviewable replacement document.
+
 ## Suggested Data Model
 
 - `Resumes(Id, UserId, Status, CurrentVersionId, CreatedAt, DeletedAt)`

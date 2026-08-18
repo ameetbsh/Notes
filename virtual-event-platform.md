@@ -16,6 +16,20 @@ A platform for hosting online conferences, workshops, networking sessions, and s
 - **Storage:** SQL Server and object storage
 - **Live media:** Managed streaming provider
 
+## Suggested API
+
+- `POST /api/events`
+- `POST /api/events/{id}/sessions`
+- `POST /api/events/{id}/registrations`
+- `GET /api/events/{id}/schedule`
+- `POST /api/sessions/{id}/join`
+- `POST /api/sessions/{id}/chat-messages`
+- `POST /api/chat-messages/{id}/moderate`
+- `POST /api/sessions/{id}/attendance/heartbeat`
+- `GET /api/events/{id}/analytics`
+
+Authorize session access from event registration and role, and deduplicate attendance heartbeats by connection key.
+
 ## Suggested Data Model
 
 - `Organizations(Id, Name, Status, CreatedAt)`

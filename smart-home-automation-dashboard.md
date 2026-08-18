@@ -16,6 +16,20 @@ A single dashboard for monitoring connected devices, creating automations, and m
 - **Persistence:** SQL Server and Redis
 - **Protocols:** MQTT and provider-specific adapters
 
+## Suggested API
+
+- `POST /api/households/{id}/devices/discover`
+- `GET /api/devices/{id}`
+- `POST /api/devices/{id}/commands`
+- `GET /api/devices/{id}/events`
+- `POST /api/scenes`
+- `POST /api/scenes/{id}/run`
+- `POST /api/automation-rules`
+- `PATCH /api/automation-rules/{id}`
+- `GET /api/households/{id}/activity`
+
+Return command execution status separately from device-reported state and require an idempotency key for commands.
+
 ## Suggested Data Model
 
 - `Households(Id, Name, OwnerId, CreatedAt)`

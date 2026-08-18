@@ -47,6 +47,12 @@ A lightweight API client for composing HTTP requests, sending them, and inspecti
 
 The backend should validate and proxy outbound requests rather than allowing the browser to handle every request directly. This avoids many CORS limitations and centralizes request restrictions.
 
+## API Design Notes
+
+- Add `POST /api/requests/{id}/duplicate`, `DELETE /api/requests/history/{id}`, and `POST /api/requests/{id}/cancel` for the saved-request lifecycle.
+- Return a request execution ID so cancellation, timeout, and response retrieval are independently observable.
+- Use `ProblemDetails` for validation and blocked-destination errors, and redact secret headers in every response and history route.
+
 ## C# Backend Responsibilities
 
 - Validate URLs, methods, headers, and request-body size.

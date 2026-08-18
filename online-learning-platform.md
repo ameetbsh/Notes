@@ -29,6 +29,12 @@ A course platform for publishing lessons, tracking learner progress, delivering 
 - `GET /api/learners/me/progress`
 - `GET /api/courses/{id}/analytics`
 
+## API Design Notes
+
+- Add `POST /api/courses/{id}/enroll`, `POST /api/lessons/{id}/complete`, `POST /api/quizzes/{id}/attempts`, and `GET /api/learners/me/progress`.
+- Return course and assessment version identifiers with progress and reject duplicate submissions by attempt key.
+- Separate learner, instructor, and administrator scopes for grades, certificates, content, and exports.
+
 ## SQL Server Model
 
 - `Courses(Id, InstructorId, Title, Description, Status, PublishedAt)`

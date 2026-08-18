@@ -17,6 +17,21 @@ A marketplace connecting clients with independent professionals for short-term p
 - **Search:** Elasticsearch
 - **Payments:** Provider abstraction with webhook processing
 
+## Suggested API
+
+- `GET /api/freelancers?skill={skill}&availability={availability}`
+- `POST /api/projects`
+- `GET /api/projects/{id}`
+- `POST /api/projects/{id}/proposals`
+- `POST /api/proposals/{id}/accept`
+- `POST /api/contracts/{id}/milestones`
+- `POST /api/milestones/{id}/approve`
+- `POST /api/contracts/{id}/complete`
+- `POST /api/contracts/{id}/reviews`
+- `POST /api/webhooks/payment-provider`
+
+Keep proposals and contract messages private to participants, and make milestone and payment state transitions idempotent.
+
 ## Suggested Data Model
 
 - `Users(Id, Email, Name, AccountType, Status, CreatedAt)`

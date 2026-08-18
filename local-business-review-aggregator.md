@@ -16,6 +16,20 @@ A discovery service that combines public business information and reviews into s
 - **Database:** SQL Server with spatial queries
 - **Search:** Elasticsearch and Redis
 
+## Suggested API
+
+- `GET /api/businesses?near={latitude},{longitude}&category={category}`
+- `GET /api/businesses/{id}`
+- `POST /api/businesses/{id}/reviews`
+- `POST /api/reviews/{id}/report`
+- `POST /api/businesses/{id}/owner-claims`
+- `GET /api/businesses/{id}/hours`
+- `POST /api/provider-syncs/{provider}`
+- `GET /api/moderation/reports`
+- `PATCH /api/moderation/reports/{id}`
+
+Return source attribution and freshness on imported fields, and authorize owner and moderation routes separately from public search.
+
 ## Suggested Data Model
 
 - `Businesses(Id, CanonicalName, Address, Latitude, Longitude, Category, Status)`

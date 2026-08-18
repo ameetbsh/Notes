@@ -37,6 +37,12 @@ A real-time messaging application for direct messages, group conversations, pres
 - `hub /hubs/chat`
 - Events: `message.created`, `message.updated`, `message.deleted`, `presence.changed`, `typing.changed`
 
+## API Design Notes
+
+- Add `GET /api/conversations/{id}/messages?after={sequence}`, `POST /api/conversations/{id}/messages`, and `POST /api/messages/{id}/attachments`.
+- Require client message IDs and return sequence numbers so reconnecting clients can reconcile duplicate sends.
+- Keep history pagination on HTTP routes and presence, typing, and delivery acknowledgements on the hub.
+
 ## SQL Server Model
 
 - `Users(Id, DisplayName, AvatarUrl, CreatedAt)`

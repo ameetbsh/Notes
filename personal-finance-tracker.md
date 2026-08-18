@@ -36,6 +36,12 @@ A private budgeting application for importing transactions, categorizing spendin
 - `POST /api/goals`
 - `GET /api/dashboard/summary`
 
+## API Design Notes
+
+- Add `POST /api/imports`, `GET /api/imports/{id}`, `GET /api/transactions/{id}/audit`, and `POST /api/transactions/{id}/split`.
+- Require idempotency keys for imports and return preview, validation, and reconciliation results before committing rows.
+- Use cursor pagination for transactions and never expose account data through dashboard cache keys or aggregate endpoints without authorization.
+
 ## SQL Server Model
 
 - `Accounts(Id, UserId, Name, Type, Currency, CurrentBalance)`

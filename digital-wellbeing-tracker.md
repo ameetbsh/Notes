@@ -16,6 +16,20 @@ A privacy-conscious app for helping people understand and shape their screen tim
 - **Storage:** SQL Server with an optional browser-local cache
 - **Jobs:** Background workers for summaries and reminders
 
+## Suggested API
+
+- `POST /api/activity-events`
+- `GET /api/summaries/daily?from={date}&to={date}`
+- `POST /api/goals`
+- `PATCH /api/goals/{id}`
+- `POST /api/focus-sessions`
+- `POST /api/focus-sessions/{id}/complete`
+- `GET /api/journal-entries?from={date}&to={date}`
+- `POST /api/data-requests`
+- `GET /api/privacy/consent`
+
+Make collection and sharing consent explicit in responses and provide an asynchronous export or deletion status resource.
+
 ## Suggested Data Model
 
 - `Users(Id, Email, TimeZone, ConsentVersion, CreatedAt)`

@@ -17,6 +17,20 @@ A security-awareness platform for assigning lessons, running simulations, and me
 - **Jobs:** Redis-backed campaign and notification workers
 - **Storage:** Object storage for course media
 
+## Suggested API
+
+- `GET /api/courses`
+- `POST /api/courses`
+- `POST /api/courses/{id}/publish`
+- `POST /api/assignments`
+- `GET /api/learners/me/progress`
+- `POST /api/quizzes/{id}/attempts`
+- `POST /api/simulation-campaigns`
+- `GET /api/reports/training?campaignId={campaignId}`
+- `POST /api/simulation-events`
+
+Keep answer keys and simulation endpoints separate from learner routes, and return campaign progress without exposing individual employee details unnecessarily.
+
 ## Suggested Data Model
 
 - `Organizations(Id, Name, Status, CreatedAt)`

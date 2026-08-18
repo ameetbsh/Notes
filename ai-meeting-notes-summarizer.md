@@ -16,6 +16,18 @@ A meeting workspace that turns recordings or transcripts into summaries, decisio
 - **Storage:** SQL Server and encrypted object storage
 - **AI:** Speech-to-text and LLM providers behind abstractions
 
+## Suggested API
+
+- `POST /api/meetings`
+- `POST /api/meetings/{id}/transcript`
+- `GET /api/meetings/{id}/processing-status`
+- `GET /api/meetings/{id}/notes`
+- `POST /api/meetings/{id}/notes/regenerate`
+- `PATCH /api/action-items/{id}`
+- `POST /api/meetings/{id}/share`
+
+Return processing jobs with a status resource and require meeting membership for transcripts, notes, and action items.
+
 ## Suggested Data Model
 
 - `Meetings(Id, OrganizationId, Title, StartedAt, EndedAt, TimeZone, Status)`

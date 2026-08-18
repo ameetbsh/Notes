@@ -16,6 +16,20 @@ A private collaboration space for running structured retrospectives, grouping fe
 - **Database:** SQL Server
 - **Live state:** Redis for rooms, votes, and presence
 
+## Suggested API
+
+- `POST /api/teams/{id}/retrospectives`
+- `GET /api/retrospectives/{id}`
+- `POST /api/retrospectives/{id}/cards`
+- `POST /api/cards/{id}/votes`
+- `POST /api/retrospectives/{id}/groups`
+- `POST /api/retrospectives/{id}/close-voting`
+- `POST /api/retrospectives/{id}/action-items`
+- `PATCH /api/action-items/{id}`
+- `GET /api/retrospectives/{id}/events`
+
+Hide author fields in participant responses when anonymous mode is active and enforce phase transitions on all write routes.
+
 ## Suggested Data Model
 
 - `Teams(Id, OrganizationId, Name, Status, CreatedAt)`

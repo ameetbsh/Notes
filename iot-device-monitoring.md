@@ -38,6 +38,12 @@ A monitoring platform for registering devices, ingesting telemetry, detecting th
 - `POST /api/devices/{id}/commands`
 - `GET /api/stream` for live dashboard events
 
+## API Design Notes
+
+- Add `POST /api/devices`, `POST /api/telemetry`, and `GET /api/devices/{id}/telemetry` for registration and historical readings.
+- Authenticate devices independently from dashboard users and validate payload schemas before queueing events.
+- Return command status separately from device state, with idempotency keys for repeated commands.
+
 ## SQL Server Model
 
 - `Devices(Id, DeviceKey, Name, Model, GroupId, Status, LastSeenAt, CreatedAt)`

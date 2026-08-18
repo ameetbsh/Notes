@@ -35,6 +35,12 @@ A browser-based editor where multiple users can edit shared documents and see ch
 - `hub /hubs/documents`
 - Hub messages: `join`, `operation`, `presence`, `acknowledge`
 
+## API Design Notes
+
+- Use revision tokens on document reads and writes; return `409 Conflict` with the current revision when a client edits stale state.
+- Keep `join`, `operation`, `acknowledge`, and `presence` hub messages correlated by operation ID and document ID.
+- Paginate comments and revision history independently from the live operation stream.
+
 ## Data Model
 
 - `Documents(Id, OwnerId, Title, CurrentRevision, CreatedAt, UpdatedAt)`

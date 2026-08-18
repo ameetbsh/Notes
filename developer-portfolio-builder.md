@@ -17,6 +17,20 @@ A publishing tool for developers to create polished portfolios from projects, sk
 - **Storage:** Object storage for images and downloadable files
 - **Publishing:** CDN or static-page deployment integration
 
+## Suggested API
+
+- `GET /api/portfolio`
+- `PUT /api/portfolio/draft`
+- `POST /api/portfolio/preview`
+- `POST /api/portfolio/publish`
+- `GET /api/portfolio/versions`
+- `POST /api/portfolio/rollback/{versionId}`
+- `POST /api/media`
+- `POST /api/domains`
+- `POST /api/contact-submissions`
+
+Separate private draft routes from public published routes and return deployment status for asynchronous publishing.
+
 ## Suggested Data Model
 
 - `Users(Id, Email, DisplayName, Status, CreatedAt)`

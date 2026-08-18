@@ -49,6 +49,12 @@ A centralized platform for managing identities, authentication, authorization, s
 - `GET /.well-known/jwks.json`
 - `GET /health`
 
+## API Design Notes
+
+- Add `POST /api/auth/verify-email`, `POST /api/auth/password-reset`, `POST /api/sessions/{id}/revoke`, and OAuth authorization and token routes.
+- Return standard OAuth errors for authorization flows and `ProblemDetails` for administrative APIs.
+- Require organization and application scopes on member, role, client, and audit-event routes.
+
 ## SQL Server Model
 
 - `Users(Id, Subject, Email, PasswordHash, Status, CreatedAt, UpdatedAt)`

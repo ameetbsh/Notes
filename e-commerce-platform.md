@@ -38,6 +38,12 @@ A modular online store for catalog management, carts, checkout, orders, inventor
 - `POST /api/payments/webhook`
 - `POST /api/admin/products`
 
+## API Design Notes
+
+- Add `POST /api/carts/{id}/items`, `POST /api/checkout`, `POST /api/orders/{id}/cancel`, and `POST /api/orders/{id}/refund`.
+- Require an idempotency key for checkout and payment writes, and expose order state separately from payment state.
+- Use cursor pagination for catalog and order lists; return a stable price and inventory snapshot for checkout errors.
+
 ## SQL Server Model
 
 - `Products(Id, Sku, Name, Description, Status, CreatedAt)`

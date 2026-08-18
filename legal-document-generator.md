@@ -17,6 +17,21 @@ A guided drafting platform that creates customizable legal-document templates wi
 - **Storage:** Object storage for generated files
 - **Rendering:** Template engine and document conversion worker
 
+## Suggested API
+
+- `GET /api/templates?documentType={documentType}`
+- `POST /api/templates`
+- `POST /api/templates/{id}/versions`
+- `POST /api/documents`
+- `GET /api/documents/{id}`
+- `POST /api/documents/{id}/render`
+- `POST /api/documents/{id}/submit-review`
+- `POST /api/documents/{id}/signature-requests`
+- `GET /api/documents/{id}/audit-events`
+- `GET /api/documents/{id}/download`
+
+Pin generation and signing requests to a template version, and return document-processing status for asynchronous rendering.
+
 ## Suggested Data Model
 
 - `Organizations(Id, Name, Status, CreatedAt)`

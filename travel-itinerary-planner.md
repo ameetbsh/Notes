@@ -39,6 +39,12 @@ A trip-planning workspace for researching destinations, assembling day-by-day it
 - `POST /api/imports/reservation`
 - `GET /health`
 
+## API Design Notes
+
+- Add `POST /api/trips/{id}/destinations`, `POST /api/trips/{id}/itinerary-items`, `POST /api/trips/{id}/reservations`, and `POST /api/trips/{id}/share`.
+- Return local time zone and provider freshness with route, weather, and reservation data.
+- Use idempotency keys for imports and protect documents, expenses, and member-management routes by trip role.
+
 ## SQL Server Model
 
 - `Trips(Id, OwnerId, Name, StartDate, EndDate, HomeCurrency, CreatedAt)`

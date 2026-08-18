@@ -17,6 +17,20 @@ A fundraising platform for nonprofits and campaigns to collect donations, commun
 - **Payments:** Provider abstraction with signed webhooks
 - **Jobs:** Redis-backed receipt and reconciliation workers
 
+## Suggested API
+
+- `GET /api/campaigns`
+- `POST /api/campaigns`
+- `POST /api/campaigns/{id}/donations`
+- `GET /api/donations/{id}`
+- `POST /api/donations/{id}/refund`
+- `POST /api/campaigns/{id}/fundraising-pages`
+- `POST /api/webhooks/payment-provider`
+- `GET /api/campaigns/{id}/impact`
+- `GET /api/donors/me/receipts`
+
+Return a payment intent before confirming a donation, and make webhook processing the source of final payment and receipt status.
+
 ## Suggested Data Model
 
 - `Organizations(Id, Name, RegistrationNumber, Status, CreatedAt)`

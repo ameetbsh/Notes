@@ -16,6 +16,19 @@ A mobile-friendly inventory system for receiving stock, scanning products, count
 - **Database:** SQL Server
 - **Cache:** Redis for product lookup and synchronized work queues
 
+## Suggested API
+
+- `GET /api/products/by-barcode/{barcode}`
+- `POST /api/receipts`
+- `POST /api/receipts/{id}/lines`
+- `POST /api/stock-movements`
+- `POST /api/cycle-counts`
+- `POST /api/cycle-counts/{id}/complete`
+- `GET /api/stock?productId={productId}&locationId={locationId}`
+- `GET /api/stock-movements?from={date}&to={date}`
+
+Accept an idempotency key on scan-driven writes and return the resulting movement so offline clients can safely retry.
+
 ## Suggested Data Model
 
 - `Products(Id, Sku, Name, Barcode, Unit, ReorderPoint, IsActive)`

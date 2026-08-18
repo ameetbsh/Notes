@@ -42,6 +42,12 @@ A centralized authentication service for issuing, validating, refreshing, and re
 - `GET /.well-known/jwks.json`
 - `GET /health`
 
+## API Design Notes
+
+- Add `POST /api/auth/revoke` for explicit token or session revocation and return `expires_in`, `token_type`, and a stable error code from token endpoints.
+- Use one-time refresh semantics with a concurrency-safe response for duplicate requests; never return raw refresh tokens in logs or errors.
+- Cache JWKS responses by key ID and expose key metadata needed by protected services without exposing private key material.
+
 ## Token Flow
 
 1. The client submits credentials to `/api/auth/login`.

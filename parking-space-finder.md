@@ -17,6 +17,20 @@ A location-based service for discovering, reserving, and managing public, privat
 - **Cache:** Redis for availability and reservation holds
 - **Payments:** External payment provider
 
+## Suggested API
+
+- `GET /api/parking-spaces?near={latitude},{longitude}&from={from}&to={to}`
+- `GET /api/parking-spaces/{id}/availability`
+- `POST /api/reservation-holds`
+- `POST /api/reservations`
+- `GET /api/reservations/{id}`
+- `POST /api/reservations/{id}/cancel`
+- `POST /api/reservations/{id}/extend`
+- `GET /api/reservations/{id}/access-instructions`
+- `POST /api/webhooks/payment-provider`
+
+Return an expiry for every hold and reservation, and withhold access instructions until payment is confirmed.
+
 ## Suggested Data Model
 
 - `Hosts(Id, UserId, DisplayName, Status, CreatedAt)`

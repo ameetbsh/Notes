@@ -17,6 +17,20 @@ A workflow tool for turning regulatory or internal requirements into assigned, a
 - **Storage:** Object storage for evidence files
 - **Jobs:** Redis-backed reminders
 
+## Suggested API
+
+- `GET /api/frameworks`
+- `POST /api/assessments`
+- `GET /api/assessments/{id}/controls`
+- `PATCH /api/control-assessments/{id}`
+- `POST /api/control-assessments/{id}/evidence`
+- `POST /api/control-assessments/{id}/review`
+- `POST /api/control-assessments/{id}/exceptions`
+- `GET /api/assessments/{id}/export`
+- `GET /api/audit-events?assessmentId={assessmentId}`
+
+Require organization membership for every route and make evidence upload, review, and exception actions auditable.
+
 ## Suggested Data Model
 
 - `Organizations(Id, Name, Status, CreatedAt)`

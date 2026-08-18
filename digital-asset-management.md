@@ -39,6 +39,12 @@ A searchable repository for storing, organizing, transforming, approving, and di
 - `GET /api/assets/{id}/audit-events`
 - `GET /health`
 
+## API Design Notes
+
+- Add `POST /api/assets/uploads/complete`, `GET /api/assets/{id}/versions`, and `POST /api/assets/{id}/share` to complete the upload and sharing lifecycle.
+- Return upload and derivative-processing status as resources that can be polled or subscribed to.
+- Support range downloads and cursor pagination for search results; never place storage keys in public responses.
+
 ## SQL Server Model
 
 - `Assets(Id, OwnerId, Name, AssetType, Status, CurrentVersionId, CreatedAt)`

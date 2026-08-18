@@ -17,6 +17,21 @@ A marketplace where independent creators publish, price, distribute, and support
 - **Billing:** Payment provider behind a webhook abstraction
 - **Jobs:** Redis-backed background workers
 
+## Suggested API
+
+- `GET /api/products?query={query}`
+- `POST /api/creators/products`
+- `POST /api/products/{id}/plans`
+- `POST /api/products/{id}/checkout`
+- `GET /api/subscriptions/{id}`
+- `POST /api/subscriptions/{id}/cancel`
+- `GET /api/entitlements/me`
+- `POST /api/webhooks/billing-provider`
+- `GET /api/creators/me/analytics`
+- `POST /api/tenant-instances/{id}/provision`
+
+Separate public catalog routes from creator administration and make subscription, entitlement, and provisioning status independently observable.
+
 ## Suggested Data Model
 
 - `Creators(Id, UserId, DisplayName, PayoutStatus, CreatedAt)`

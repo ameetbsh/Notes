@@ -30,6 +30,12 @@ A personal health tracking application for workouts, meals, goals, measurements,
 - `PUT /api/goals`
 - `GET /api/progress?from={date}&to={date}`
 
+## API Design Notes
+
+- Add `GET /api/foods/search`, `POST /api/imports`, and `POST /api/sharing-invitations` for the core tracking workflow.
+- Include units, calculation-version metadata, and source in measurement and nutrition responses.
+- Scope every endpoint to the authenticated user and use asynchronous job status for bulk or wearable imports.
+
 ## SQL Server Model
 
 - `UserProfiles(UserId, Height, BirthDate, Units, ActivityLevel)`

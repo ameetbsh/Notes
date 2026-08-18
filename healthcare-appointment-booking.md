@@ -16,6 +16,20 @@ A scheduling platform for patients, providers, clinics, availability, reminders,
 - **Persistence:** SQL Server and Redis
 - **Notifications:** Email and SMS provider abstractions
 
+## Suggested API
+
+- `GET /api/providers?specialty={specialty}&location={location}`
+- `GET /api/provider-services/{id}/availability`
+- `POST /api/appointments/holds`
+- `POST /api/appointments`
+- `POST /api/appointments/{id}/reschedule`
+- `POST /api/appointments/{id}/cancel`
+- `POST /api/waitlist-entries`
+- `POST /api/appointments/{id}/intake`
+- `GET /api/patients/me/appointments`
+
+Use a short-lived hold before booking and return the clinic time zone with every availability and appointment response.
+
 ## Suggested Data Model
 
 - `Patients(Id, UserId, DateOfBirth, ContactPreferences, Status, CreatedAt)`

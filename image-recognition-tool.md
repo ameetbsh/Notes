@@ -37,6 +37,12 @@ A web application for uploading images, running classification or object detecti
 - `POST /api/results/{id}/feedback`
 - `GET /api/recognition-jobs/{id}/events`
 
+## API Design Notes
+
+- Add `POST /api/images`, `GET /api/recognition-jobs/{id}`, and `POST /api/predictions/{id}/feedback` to make upload, status, and correction explicit.
+- Return model version, confidence, and result status in a stable response envelope.
+- Use signed upload URLs, per-user quotas, and asynchronous job resources instead of holding upload requests open.
+
 ## SQL Server Model
 
 - `Images(Id, UserId, StorageKey, ContentType, SizeBytes, Sha256, CreatedAt)`

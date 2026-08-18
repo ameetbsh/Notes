@@ -38,6 +38,12 @@ A fleet operations platform for monitoring vehicles, dispatching work, tracking 
 - `GET /api/reports/utilization`
 - `GET /health`
 
+## API Design Notes
+
+- Add `GET /api/vehicles/{id}/location-history`, `GET /api/vehicles/{id}/maintenance`, and `POST /api/geofences`.
+- Authenticate telemetry with a device credential and return an ingestion result containing accepted, rejected, and duplicate counts.
+- Use cursor pagination for location history and include data freshness in live fleet responses.
+
 ## SQL Server Model
 
 - `Vehicles(Id, FleetNumber, Type, Status, Odometer, AssignedDriverId)`

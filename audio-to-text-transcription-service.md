@@ -16,6 +16,19 @@ A service for uploading audio, producing timestamped transcripts, and exporting 
 - **Storage:** SQL Server and object storage
 - **Processing:** Speech provider abstraction with Redis queues
 
+## Suggested API
+
+- `POST /api/transcriptions`
+- `GET /api/transcriptions/{id}`
+- `GET /api/transcriptions/{id}/segments`
+- `POST /api/transcriptions/{id}/reprocess`
+- `PATCH /api/transcript-segments/{id}`
+- `POST /api/transcriptions/{id}/exports`
+- `GET /api/transcriptions/{id}/exports/{exportId}`
+- `POST /api/webhooks/transcription-provider`
+
+Create a job resource for uploads and return provider failures as retryable status fields rather than hiding them in a generic 500 response.
+
 ## Suggested Data Model
 
 - `TranscriptionJobs(Id, UserId, SourceKey, SourceHash, Status, Language, CreatedAt, CompletedAt)`

@@ -16,6 +16,19 @@ A school and training tool for recording attendance, lateness, absences, and fol
 - **Database:** SQL Server
 - **Cache:** Redis for short-lived check-in sessions
 
+## Suggested API
+
+- `GET /api/sections/{id}/roster`
+- `POST /api/class-meetings`
+- `GET /api/class-meetings/{id}/attendance`
+- `PUT /api/class-meetings/{id}/attendance/{studentId}`
+- `POST /api/class-meetings/{id}/check-in`
+- `POST /api/attendance/{id}/excuse`
+- `GET /api/reports/attendance?sectionId={sectionId}`
+- `POST /api/attendance/{id}/corrections`
+
+Use a short-lived check-in token and enforce the class meeting’s time window and student enrollment on every check-in.
+
 ## Suggested Data Model
 
 - `Organizations(Id, Name, Status)`

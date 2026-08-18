@@ -36,6 +36,12 @@ A reporting workspace that collects social metrics, normalizes them, and present
 - `POST /api/reports`
 - `GET /api/reports/{id}`
 
+## API Design Notes
+
+- Add `POST /api/connections`, `POST /api/connections/{id}/sync`, `GET /api/sync-jobs/{id}`, and `GET /api/metrics/export`.
+- Return freshness, source, and completeness metadata with dashboard metrics; use cursor pagination for posts or event details.
+- Scope connection, sync, and export routes to the owning organization and redact provider credentials from all responses.
+
 ## SQL Server Model
 
 - `SocialConnections(Id, UserId, Provider, ExternalAccountId, TokenReference, Status)`

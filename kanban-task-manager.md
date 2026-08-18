@@ -36,6 +36,12 @@ A team task manager for planning work, tracking progress, assigning ownership, a
 - `GET /api/boards/{id}/activity`
 - `hub /hubs/boards`
 
+## API Design Notes
+
+- Add `GET /api/boards/{id}`, `POST /api/boards/{id}/tasks`, `POST /api/tasks/{id}/move`, and `POST /api/tasks/{id}/comments`.
+- Return a board revision with mutations and reject stale bulk operations with a resync response.
+- Use cursor pagination for activity and enforce board membership on every task, export, and live-update route.
+
 ## SQL Server Model
 
 - `Workspaces(Id, Name, CreatedBy, CreatedAt)`
