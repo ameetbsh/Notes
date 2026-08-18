@@ -1,0 +1,43 @@
+# Auto Repair Shop Manager
+
+A service-management system for repair shops to schedule work, manage inspections, parts, estimates, and customer communication.
+
+## Core Features
+
+- Customers, vehicles, service histories, appointments, and technician assignments.
+- Digital inspections with photos, recommendations, and customer approvals.
+- Estimates, work orders, parts, labor, invoices, and payment status.
+- Service reminders, warranty tracking, inventory, and performance reports.
+
+## Tech Stack
+
+- **Backend:** C# with ASP.NET Core Web API
+- **Frontend:** HTML, CSS, jQuery
+- **Database:** SQL Server
+- **Storage:** Object storage for inspection images
+- **Notifications:** Email and SMS providers
+
+## Implementation Details
+
+- Keep inspection findings, approved recommendations, work orders, and invoices as distinct states.
+- Store labor, parts, taxes, and discounts as line items so totals can be recalculated and audited.
+- Protect vehicle histories and uploaded photos with customer and staff authorization checks.
+
+## MVP Plan
+
+Deliver customers, vehicles, appointments, inspections, work orders, and estimates first. Defer parts integrations, advanced scheduling, and predictive maintenance until approval and invoice totals are reliable.
+
+The MVP is complete when a shop can move a vehicle from appointment through approved work order and customer-visible completion history.
+
+1. Build customers, vehicles, appointments, inspections, and work orders.
+2. Add estimates, approvals, parts, invoices, and reminders.
+3. Add inventory, reporting, integrations, and tests.
+
+## Important Tests
+
+- Test estimate edits, rejected recommendations, partial repairs, and tax or discount boundary values.
+- Verify repeated parts, payment, and notification events do not duplicate work or charges.
+
+- Approved estimates cannot change without a new customer approval.
+- Work-order totals use consistent labor, tax, and part calculations.
+- Vehicle history is visible only to authorized shop staff and the owner.

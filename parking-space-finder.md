@@ -1,0 +1,43 @@
+# Parking Space Finder
+
+A location-based service for discovering, reserving, and managing public, private, and event parking spaces.
+
+## Core Features
+
+- Space listings with location, dimensions, pricing, access rules, and photos.
+- Search by destination, time, vehicle type, accessibility, and EV charging.
+- Reservations, entry instructions, extensions, cancellations, and receipts.
+- Host availability, occupancy updates, reviews, disputes, and analytics.
+
+## Tech Stack
+
+- **Backend:** C# with ASP.NET Core Web API
+- **Frontend:** HTML, CSS, jQuery
+- **Database:** SQL Server with spatial queries
+- **Cache:** Redis for availability and reservation holds
+- **Payments:** External payment provider
+
+## Implementation Details
+
+- Use expiring reservation holds and transactional availability checks to prevent double booking.
+- Keep exact access instructions hidden until a reservation is confirmed.
+- Record entry, extension, cancellation, and refund events for host and renter reconciliation.
+
+## MVP Plan
+
+Support listed spaces, map search, availability windows, reservation holds, and simple checkout. Defer sensor integrations, dynamic pricing, and fleet accounts until the reservation state machine is proven.
+
+The MVP is complete when a renter can reserve one space, receive access instructions, cancel within policy, and receive the correct receipt.
+
+1. Add spaces, locations, availability, and map-based search.
+2. Implement temporary holds, booking, cancellation, and receipts.
+3. Add host tools, occupancy events, reviews, and tests.
+
+## Important Tests
+
+- Test overlapping holds, expired reservations, inaccessible spaces, extensions, and cancellation cutoffs.
+- Verify payment retries cannot create duplicate bookings or expose access instructions early.
+
+- Concurrent users cannot reserve the same space and time range.
+- Expired holds release inventory reliably.
+- Location and access instructions are visible only to authorized renters.

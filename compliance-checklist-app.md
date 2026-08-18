@@ -1,0 +1,43 @@
+# Compliance Checklist App
+
+A workflow tool for turning regulatory or internal requirements into assigned, auditable compliance work.
+
+## Core Features
+
+- Frameworks, controls, checklists, owners, due dates, and evidence requests.
+- Recurring reviews, approvals, exceptions, risk ratings, and remediation plans.
+- Evidence uploads, version history, comments, notifications, and dashboards.
+- Immutable audit logs, exports, and role-based access.
+
+## Tech Stack
+
+- **Backend:** C# with ASP.NET Core Web API
+- **Frontend:** HTML, CSS, jQuery
+- **Database:** SQL Server
+- **Storage:** Object storage for evidence files
+- **Jobs:** Redis-backed reminders
+
+## Implementation Details
+
+- Version frameworks and controls so completed assessments remain tied to their original requirements.
+- Store evidence metadata, approvals, exceptions, and due-date changes in an audit timeline.
+- Use background reminders with deduplication and escalation rules rather than direct request-time sends.
+
+## MVP Plan
+
+Deliver frameworks, controls, owners, evidence uploads, reviews, and due dates first. Defer automated control testing and broad compliance imports until evidence retention and approval history are reliable.
+
+The MVP is complete when an organization can complete a control, approve evidence, record an exception, and export an audit-ready history.
+
+1. Build frameworks, controls, assignments, evidence, and status workflows.
+2. Add reviews, exceptions, approvals, dashboards, and reminders.
+3. Add imports, exports, retention policies, and tests.
+
+## Important Tests
+
+- Test overdue, waived, repeated, and version-migrated controls with missing or expired evidence.
+- Verify approval, exception, reminder, and export jobs are retry-safe and auditable.
+
+- Evidence is accessible only to authorized organizations and reviewers.
+- Completed controls retain their evidence and approval history.
+- Recurring tasks do not create duplicates during job retries.
